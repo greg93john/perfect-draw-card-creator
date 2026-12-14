@@ -45,6 +45,22 @@ function CreateCardForm(props) {
             reader.readAsDataURL(val);
         }
 
+        else if (attribute === "customBackgroundImg") {
+            const reader = new FileReader();
+            reader.addEventListener('load', () => {
+                let _temp = props.createCard;
+                _temp[attribute] = reader.result;
+
+                _temp["customBackgroundImgBlob"] = dataURItoBlob(_temp[attribute]);
+                _temp["customBackgroundImgURL"] = URL.createObjectURL(_temp["customBackgroundImgBlob"]);
+
+                props.setCreateCard(
+                    { ..._temp }
+                );
+            });
+            reader.readAsDataURL(val);
+        }
+
         else {
             let _temp = props.createCard;
             if (attribute === "type" && val === "invocation") {
@@ -69,6 +85,7 @@ function CreateCardForm(props) {
             Name:
             <input className="border-0 border-bottom border-dark w-100" id="name" type="text" maxLength={200} value={props.createCard.name} onChange={(e) => { UpdateCreateCardValue("name", e.target.value) }} />
 
+            <br />
             <br />
 
             Type:
@@ -102,11 +119,18 @@ function CreateCardForm(props) {
             Ace: <input id="ace" type="checkbox" value={props.createCard.isAce} onChange={e => UpdateCreateCardValue("isAce", e.target.checked)} />
 
             <br />
+            <br />
 
-            Upload Image (16:9 aspect ratio)
+            Upload Artwork Image (16:9 aspect ratio)
             <br />
             <input id="upload-image-input" type="file" onChange={(e) => { if (e.target.files[0]) { UpdateCreateCardValue("customImg", e.target.files[0]) } }} />
+            <br />
+            <br />
 
+            Upload Card Background Image (5:7 aspect ratio)
+            <br />
+            <input id="upload-image-input" type="file" onChange={(e) => { if (e.target.files[0]) { UpdateCreateCardValue("customBackgroundImg", e.target.files[0]) } }} />
+            <br />
             <br />
 
             Effect:

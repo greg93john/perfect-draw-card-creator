@@ -23,7 +23,8 @@ function DisplayCard(props) {
     }, [props.cardObject]);
 
     return (
-        <div className={`${props.isCreateCard ? "mx-auto create-" : ""}trading-card border-dark`}>
+        <div className={`${props.isCreateCard ? "mx-auto create-" : ""}trading-card border-dark`}
+                style={_card.customBackgroundImg ? {backgroundImage: `url(${_card.customBackgroundImgURL})`} : undefined}>
             <div ref={nameTextContainerRef} className="trading-card-name-field text-start my-2">
                 {_card.name}
             </div>

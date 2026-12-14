@@ -143,6 +143,10 @@ function App() {
               _importedCards[_cardName].customImgBlob = dataURItoBlob(_importedCards[_cardName].customImg);
               _importedCards[_cardName].customImgURL = URL.createObjectURL(_importedCards[_cardName].customImgBlob);
             }
+            if(_importedCards[_cardName].customBackgroundImg) {
+              _importedCards[_cardName].customBackgroundImgBlob = dataURItoBlob(_importedCards[_cardName].customBackgroundImg);
+              _importedCards[_cardName].customBackgroundImgURL = URL.createObjectURL(_importedCards[_cardName].customBackgroundImgBlob);
+            }
           });
           return _importedCards;
         }
