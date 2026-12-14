@@ -1,10 +1,17 @@
-import { useState } from "react"
+import { useRef, useState } from "react"
 
 function CreateCardForm(props) {
     const [prevStrength, setPrevStrength] = useState(props.createCard.strength);
+    const customImgFileRef = useRef(null);
+    const customBackgroundImgFileRef = useRef(null);
 
     function CheckIfSubmitable() {
         return (props.createCard.name === "");
+    }
+
+    function CheckIfHasImage(val) {
+        let _temp = props.createCard;
+        return(_temp[val] === null ? false : true);
     }
 
     function dataURItoBlob(dataURI) {
@@ -29,36 +36,34 @@ function CreateCardForm(props) {
     }
 
     function UpdateCreateCardValue(attribute, val) {
-        if (attribute === "customImg") {
-            const reader = new FileReader();
-            reader.addEventListener('load', () => {
+        if (attribute === "customImg" || "customBackgroundImg") {
+            if(val === null) {
                 let _temp = props.createCard;
-                _temp[attribute] = reader.result;
-
-                _temp["customImgBlob"] = dataURItoBlob(_temp[attribute]);
-                _temp["customImgURL"] = URL.createObjectURL(_temp["customImgBlob"]);
-
+                _temp[attribute] = val;
+                _temp[attribute+"URL"] = val;
                 props.setCreateCard(
-                    { ..._temp }
+                    {..._temp}
                 );
-            });
-            reader.readAsDataURL(val);
-        }
+                if (attribute == "customImg") {
+                    customImgFileRef.current.value = ""; 
+                } else {
+                    customBackgroundImgFileRef.current.value = "";
+                }
+            } else {
+                const reader = new FileReader();
+                reader.addEventListener('load', () => {
+                    let _temp = props.createCard;
+                    _temp[attribute] = reader.result;
 
-        else if (attribute === "customBackgroundImg") {
-            const reader = new FileReader();
-            reader.addEventListener('load', () => {
-                let _temp = props.createCard;
-                _temp[attribute] = reader.result;
+                    _temp[attribute+"Blob"] = dataURItoBlob(_temp[attribute]);
+                    _temp[attribute+"URL"] = URL.createObjectURL(_temp[attribute+"Blob"]);
 
-                _temp["customBackgroundImgBlob"] = dataURItoBlob(_temp[attribute]);
-                _temp["customBackgroundImgURL"] = URL.createObjectURL(_temp["customBackgroundImgBlob"]);
-
-                props.setCreateCard(
-                    { ..._temp }
-                );
-            });
-            reader.readAsDataURL(val);
+                    props.setCreateCard(
+                        { ..._temp }
+                    );
+                });
+                reader.readAsDataURL(val);
+            }
         }
 
         else {
@@ -123,13 +128,21 @@ function CreateCardForm(props) {
 
             Upload Artwork Image (16:9 aspect ratio)
             <br />
-            <input id="upload-image-input" type="file" onChange={(e) => { if (e.target.files[0]) { UpdateCreateCardValue("customImg", e.target.files[0]) } }} />
+            <input ref={customImgFileRef} id="upload-image-input" type="file" onChange={(e) => { if (e.target.files[0]) { UpdateCreateCardValue("customImg", e.target.files[0]) } }} />
+            <br />
+            <button disabled={!CheckIfHasImage("customImg")} id="delete-image-input" type="button" className="btn btn-secondary my-3" onClick={()=>{UpdateCreateCardValue("customImg", null)}}>
+                Remove
+            </button>
             <br />
             <br />
 
             Upload Card Background Image (5:7 aspect ratio)
             <br />
-            <input id="upload-image-input" type="file" onChange={(e) => { if (e.target.files[0]) { UpdateCreateCardValue("customBackgroundImg", e.target.files[0]) } }} />
+            <input ref={customBackgroundImgFileRef} id="upload-image-input" type="file" onChange={(e) => { if (e.target.files[0]) { UpdateCreateCardValue("customBackgroundImg", e.target.files[0]) } }} />
+            <br />
+            <button disabled={!CheckIfHasImage("customBackgroundImg")} id="delete-image-input" type="button" className="btn btn-secondary my-3" onClick={()=>{UpdateCreateCardValue("customBackgroundImg", null)}}>
+                Remove
+            </button>
             <br />
             <br />
 

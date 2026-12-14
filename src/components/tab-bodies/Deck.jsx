@@ -14,7 +14,11 @@ function Deck(props) {
             isAce: false,
             customImg: null,
             effect: "",
-            id: "createCard"
+            id: "createCard",
+            customImg: null,
+            customImgURL:null,
+            customBackgroundImg: null,
+            customBackgroundImgURL: null
         }
     );
 
@@ -27,7 +31,10 @@ function Deck(props) {
                 name: "",
                 effect: "",
                 isAce: false,
-                customImg: null
+                customImg: null,
+                customImgURL:null,
+                customBackgroundImg: null,
+                customBackgroundImgURL: null
             }
         );
     }
