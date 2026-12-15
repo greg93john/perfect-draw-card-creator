@@ -36,7 +36,7 @@ function CreateCardForm(props) {
     }
 
     function UpdateCreateCardValue(attribute, val) {
-        if (attribute === "customImg" || "customBackgroundImg") {
+        if (attribute === "customImg" || attribute === "customBackgroundImg") {
             if(val === null) {
                 let _temp = props.createCard;
                 _temp[attribute] = val;
